@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sugar-tasks": {
+      "command": "sugar",
+      "args": ["mcp", "tasks"]
+    },
+    "sugar-memory": {
+      "command": "sugar",
+      "args": ["mcp", "memory"]
+    }
+  }
+}

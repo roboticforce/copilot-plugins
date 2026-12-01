@@ -1,0 +1,17 @@
+{
+  "name": "sugar",
+  "owner": {
+    "name": "RoboticForce",
+    "url": "https://github.com/roboticforce"
+  },
+  "version": "0.1.0",
+  "description": "GitHub Copilot plugins for Sugar: local-first tasks, memory and change evidence.",
+  "plugins": [
+    {
+      "name": "sugar",
+      "source": "./plugins/sugar",
+      "version": "0.1.0",
+      "description": "Sugar tasks and project memory MCP tools, plus a guided verification/evidence workflow."
+    }
+  ]
+}

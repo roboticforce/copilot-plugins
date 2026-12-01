@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sugar",
+  "version": "0.1.0",
+  "description": "Local-first Sugar tasks, project memory and change-evidence workflows for GitHub Copilot.",
+  "author": {
+    "name": "RoboticForce",
+    "url": "https://github.com/roboticforce"
+  },
+  "homepage": "https://github.com/roboticforce/sugar",
+  "repository": "https://github.com/roboticforce/copilot-plugins",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "sugar",
+    "mcp",
+    "tasks",
+    "memory",
+    "verification",
+    "change-proof",
+    "local-first"
+  ]
+}
