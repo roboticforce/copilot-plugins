@@ -1,0 +1,42 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validator unit tests (offline)
+        run: python -m unittest discover -s tests -v
+      - name: Marketplace/plugin JSON parses
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          candidates = [
+              "marketplace.json",
+              ".plugin/marketplace.json",
+              ".github/plugin/marketplace.json",
+              ".claude-plugin/marketplace.json",
+          ]
+          found = [Path(p) for p in candidates if Path(p).is_file()]
+          for path in found:
+              json.loads(path.read_text(encoding="utf-8"))
+              print(f"JSON OK: {path}")
+          if not found:
+              print("No marketplace manifest yet; JSON check skipped (plugin files may land later).")
+          PY
+      - name: Validate concrete marketplace/plugin manifests (offline)
+        run: python scripts/validate.py
+      - name: Validate marketplace, plugins, skills, MCP and secrets (offline)
+        run: python scripts/validate_marketplace.py

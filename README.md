@@ -6,6 +6,18 @@ project memory and portable change evidence.
 This repository is a plugin marketplace, not a hosted service. It contains no
 telemetry, no credentials and no paid content.
 
+## Documentation
+
+- [Install in the GitHub Copilot app](docs/install-copilot-app.md) — Customize →
+  Plugins/MCP → add this marketplace → install Sugar; repository
+  `.github/copilot/settings.json` defaults; MCP provisioning; refresh and
+  troubleshooting.
+- [Submission and discoverability](docs/submission.md) — plugin marketplace
+  checks, GitHub MCP Registry, GitHub Marketplace/Copilot curation (not
+  self-serve), publisher verification, screenshots/security, update process.
+- [Marketplace/plugin schema reference](https://docs.github.com/en/copilot/reference/plugin-and-marketplace-reference)
+  (GitHub docs).
+
 ## Install in GitHub Copilot
 
 1. Add this repository as a marketplace in the GitHub Copilot app's plugin
@@ -89,16 +101,36 @@ evidence or proofs.
 - Sugar's AGPL-3.0/commercial dual license applies to Sugar; this public
   marketplace/plugin content contains no commercial offer or paid content.
 
+## Marketplace vs MCP Registry
+
+The plugin marketplace (this repository: `marketplace.json` + plugin manifests)
+and the GitHub MCP Registry (server listings) are separate surfaces. They can
+complement each other; this repository does not claim a registry listing,
+GitHub Marketplace listing, curation or partnership. See
+[docs/submission.md](docs/submission.md).
+
 ## Validate the manifests
 
-The repository includes a dependency-free structural validator:
+The repository includes two dependency-free validators and CI checks:
 
 ```bash
+# Presentation/structural validator for the concrete plugin manifests:
 python scripts/validate.py
+
+# General offline marketplace/plugin/skill/MCP validator + secret scan:
+python -m unittest discover -s tests -v   # validator unit tests
+python scripts/validate_marketplace.py
+
+# Fail (instead of notice/exit 0) if a marketplace manifest is missing:
+python scripts/validate_marketplace.py --require
 ```
 
-It checks the marketplace/plugin JSON, required paths, MCP server commands and
-skill frontmatter. Add the same command to CI if desired.
+`scripts/validate.py` checks the concrete marketplace/plugin JSON, required
+paths, MCP server commands and skill frontmatter. `scripts/validate_marketplace.py`
+validates Copilot-recognized marketplace/plugin locations, local sources,
+skills/MCP entries and obvious committed secrets. CI
+(`.github/workflows/validate.yml`) runs both validators and their tests; no
+network access is performed by validation.
 
 ## License
 
